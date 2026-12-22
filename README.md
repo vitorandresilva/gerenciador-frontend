@@ -1,5 +1,31 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Cadastro de produto com IA
+
+Na página existente `/produtos/criar`, escolha uma imagem JPEG, PNG ou WebP de até
+10 MB ou clique em **Abrir câmera** e **Tirar foto**. Depois, clique em
+**Analisar imagem**. A câmera mostra uma prévia na própria página, prioriza a
+câmera traseira e é desligada ao capturar, fechar ou sair da página. Ela solicita
+permissão no navegador e requer HTTPS ou localhost, conforme a
+[documentação de getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia).
+As fotos capturadas são enviadas como JPEG, com o mesmo limite de tamanho.
+
+O frontend utiliza a mesma instância Axios
+e autenticação do cadastro para enviar o arquivo a `/api/media/images/` e a chave
+retornada a `/api/v1/produtos/analisar-imagem/`.
+
+Nome, marca cadastrada, tipo, capacidade em ml e preço são preenchidos quando
+identificados. Campos desconhecidos preservam os valores já digitados; a
+quantidade em estoque é informada pelo usuário. Revise e altere as sugestões:
+somente **Cadastrar produto** envia o cadastro. A imagem usada na análise não é
+anexada ao produto. O cadastro manual continua disponível, inclusive se a análise
+falhar, e uma nova tentativa de análise reutiliza o upload já realizado.
+
+O backend deve estar em execução no endereço configurado em `services/api.ts`,
+com as migrations aplicadas e `GEMINI_API_KEY` e `GEMINI_MODEL` definidos apenas
+no backend. Upload e análise exigem um usuário com `is_staff`, seguindo a permissão
+existente de cadastro. Veja a [configuração do backend](../backend/README.md).
+
 ## Getting Started
 
 First, run the development server:
