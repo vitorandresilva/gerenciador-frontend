@@ -359,6 +359,22 @@ export default function NovoProduto() {
                     <button className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50" type="submit" disabled={carregandoMarcas || marcas.length === 0 || cameraAberta || abrindoCamera}>
                         {salvando ? "Cadastrando…" : "Cadastrar produto"}
                     </button>
+                    <button
+                    className="border px-4 py-2 ml-2 rounded disabled:opacity-50"
+                    type="button"
+                    onClick={() => {
+                        setNome("");
+                        setMarca(0);
+                        setPreco("");
+                        setQuantidade("");
+                        setTipo("");
+                        setCapacidade("");
+                        setErroCadastro("");
+                    }}
+                    disabled={salvando}
+                    >
+                        Limpar
+                    </button>
                     </fieldset>
                     {erroCadastro && <p role="alert" className="text-sm text-red-600">{erroCadastro}</p>}
                 </form>
