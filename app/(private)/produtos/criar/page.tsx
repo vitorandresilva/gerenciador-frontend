@@ -257,7 +257,7 @@ export default function NovoProduto() {
                     <div hidden={!cameraAberta} className="space-y-2">
                         <video
                         ref={videoRef}
-                        className="w-full rounded bg-black"
+                        className="w-full rounded bg-white border"
                         aria-label="Prévia da câmera"
                         autoPlay
                         muted
@@ -265,7 +265,7 @@ export default function NovoProduto() {
                         onCanPlay={() => setCameraPronta(true)}
                         />
                         <button
-                        className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50"
+                        className="bg-white text-black border border-black px-4 py-2 rounded disabled:opacity-50"
                         type="button"
                         onClick={tirarFoto}
                         disabled={!cameraPronta}
@@ -274,14 +274,14 @@ export default function NovoProduto() {
                     {(cameraAberta || abrindoCamera) && <button className="border px-4 py-2 rounded" type="button" onClick={fecharCamera}>Fechar câmera</button>}
                     {imagem && <p className="text-sm text-gray-700">Imagem selecionada: {imagem.name}</p>}
                     <button
-                    className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50"
+                    className="bg-white text-black border border-black px-4 py-2 rounded disabled:opacity-50"
                     type="button"
                     onClick={handleAnalise}
                     disabled={!imagem || analisando || salvando || carregandoMarcas || cameraAberta || abrindoCamera}
                     >
                         {analisando ? "Analisando imagem…" : "Analisar imagem"}
                     </button>
-                    {erroImagem && <p role="alert" className="text-sm text-red-600">{erroImagem}</p>}
+                    {erroImagem && <p role="alert" className="text-sm font-semibold text-black">{erroImagem}</p>}
                     {avisoAnalise && <p role="status" className="text-sm text-gray-700">{avisoAnalise}</p>}
                 </div>
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -356,11 +356,11 @@ export default function NovoProduto() {
                     onChange={e => setQuantidade(e.target.value === "" ? "" : Number(e.target.value))}
                     required
                     />
-                    <button className="bg-blue-600 text-white px-4 py-2 rounded disabled:opacity-50" type="submit" disabled={carregandoMarcas || marcas.length === 0 || cameraAberta || abrindoCamera}>
+                    <button className="bg-white text-black border border-black hover:bg-black hover:text-white px-4 py-2 rounded disabled:opacity-50" type="submit" disabled={carregandoMarcas || marcas.length === 0 || cameraAberta || abrindoCamera}>
                         {salvando ? "Cadastrando…" : "Cadastrar produto"}
                     </button>
                     <button
-                    className="border px-4 py-2 ml-2 rounded disabled:opacity-50"
+                    className="border hover:bg-black hover:text-white px-4 py-2 ml-2 rounded disabled:opacity-50"
                     type="button"
                     onClick={() => {
                         setNome("");
@@ -376,7 +376,7 @@ export default function NovoProduto() {
                         Limpar
                     </button>
                     </fieldset>
-                    {erroCadastro && <p role="alert" className="text-sm text-red-600">{erroCadastro}</p>}
+                    {erroCadastro && <p role="alert" className="text-sm font-semibold text-black">{erroCadastro}</p>}
                 </form>
             </div>
         </RequireAuth>

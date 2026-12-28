@@ -11,7 +11,7 @@ export default function Header() {
     //if (!user) return null;
 
     return (
-        <header className="h-16 bg-slate-900 text-white flex items-center px-6">
+        <header className="h-16 bg-black text-white flex items-center px-6">
             <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="md:hidden mr-4 p-2"
@@ -21,16 +21,16 @@ export default function Header() {
                 </svg>
             </button>
             {menuOpen && (
-                <nav className="absolute top-16 left-0 rigth-0 bg-slate-800 flex flex-col p-4">
+                <nav className="absolute top-16 left-0 rigth-0 bg-black text-white flex flex-col p-4">
                     <Link
                     href="/produtos"
-                    className="px-3 py-2 rounded hover:bg-gray-100"
+                    className="px-3 py-2 rounded hover:bg-gray-800"
                     >
                         Produtos
                     </Link>
                     <Link
                     href="/marcas"
-                    className="px-3 py-2 rounded hover:bg-gray-100"
+                    className="px-3 py-2 rounded hover:bg-gray-800"
                     >
                         Marcas
                     </Link>
@@ -53,11 +53,11 @@ export default function Header() {
             {user && (
                 <button 
                 onClick={logout}
-                className="ml-auto bg-red-600 hover:bg-red-700
+                className="ml-auto bg-[#f25555] text-white hover:bg-red-300
                 text-sm font-medium
                 px-4 py-2 rounded-md
                 transition-colors
-                focus:outline-none focus:ring-2 focus:ring-red-400"
+                focus:outline-none focus:ring-2 focus:ring-gray-400"
                 >Logout</button>
             )}
         </header>

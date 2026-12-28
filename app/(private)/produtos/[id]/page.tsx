@@ -102,7 +102,7 @@ export default function ProdutoId() {
                 onChange={e => setQuantidade(e.target.value === "" ? "" : Number(e.target.value))}
                 required
                 />
-                <button className="bg-blue-600 text-white px-4 py-2 rounded" type="submit">Cadastrar produto</button>
+                <button className="bg-white text-black border border-black hover:bg-black hover:text-white px-4 py-2 rounded" type="submit">Cadastrar produto</button>
             </form>
         </div>
     )
