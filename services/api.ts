@@ -1,11 +1,12 @@
 import axios from "axios";
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "")
-    || (process.env.NODE_ENV === "development" ? "http://localhost:8000/api/v1" : undefined);
+const configuredUrl = (
+    "https://gerenciamento-qwez.onrender.com/"
+).replace(/\/+$/, "");
 
-if (!apiUrl) {
-    throw new Error("NEXT_PUBLIC_API_URL não está configurada.");
-}
+const apiUrl = /\/api\/v\d+$/.test(configuredUrl)
+    ? configuredUrl
+    : `${configuredUrl}/api/v1`;
 
 const api = axios.create({
     baseURL: apiUrl,
