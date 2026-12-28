@@ -26,6 +26,24 @@ com as migrations aplicadas e `GEMINI_API_KEY` e `GEMINI_MODEL` definidos apenas
 no backend. Upload e análise exigem um usuário com `is_staff`, seguindo a permissão
 existente de cadastro. Veja a [configuração do backend](../backend/README.md).
 
+## Deploy na Vercel
+
+Este repositório já tem a estrutura padrão reconhecida pela Vercel para Next.js.
+Importe o repositório do frontend, mantenha **Framework Preset: Next.js** e a raiz
+do projeto como `/` (raiz deste repositório). Os comandos padrão `npm install` e
+`npm run build` são suficientes.
+
+Configure a variável de ambiente `NEXT_PUBLIC_API_URL` nos ambientes da Vercel
+(Production e, se necessário, Preview) com a URL pública do backend, incluindo o
+prefixo `/api/v1` e sem barra no final. Exemplo: `https://gerenciador-api.onrender.com/api/v1`.
+O arquivo `.env.example` contém esse formato. Faça um novo deploy depois de mudar
+a variável, pois `NEXT_PUBLIC_*` é incorporada ao bundle durante o build.
+
+No Render, defina `FRONTEND_URL` como o domínio de produção exato da Vercel, por
+exemplo `https://meu-gerenciador.vercel.app`. A API aceita apenas as origens
+configuradas; para previews, acrescente os domínios desejados à variável
+`CORS_ALLOWED_ORIGINS` no Render, separados por vírgula.
+
 ## Getting Started
 
 First, run the development server:
